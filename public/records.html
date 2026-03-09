@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Patient Records</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:linear-gradient(135deg,#74ebd5,#ACB6E5);
+padding:40px;
+}
+
+/* Container */
+
+.container{
+max-width:1000px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* Title */
+
+h2{
+text-align:center;
+color:#2c3e50;
+animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{color:#2c3e50;}
+to{color:#3498db;}
+}
+
+/* Upload */
+
+.upload{
+text-align:center;
+margin-bottom:20px;
+}
+
+input[type="file"]{
+padding:8px;
+}
+
+/* Search */
+
+.search-box{
+text-align:center;
+margin:20px;
+}
+
+.search-box input{
+padding:10px;
+width:200px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+.search-box button{
+padding:10px 15px;
+background:#3498db;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* Table */
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#3498db;
+color:white;
+padding:12px;
+}
+
+td{
+padding:10px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+background:#f1f1f1;
+}
+
+/* Buttons */
+
+.action-btn{
+padding:6px 10px;
+margin:2px;
+border:none;
+color:white;
+border-radius:4px;
+cursor:pointer;
+}
+
+.delete{
+background:#e74c3c;
+}
+
+.edit{
+background:#f39c12;
+}
+
+/* Back */
+
+.back{
+margin-top:20px;
+padding:12px 20px;
+background:#2ecc71;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+display:block;
+margin-left:auto;
+margin-right:auto;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🏥 Patient Medical Records 📄</h2>
+
+<div class="upload">
+
+<form action="/api/record/upload" method="POST" enctype="multipart/form-data">
+
+<input type="file" name="report" required>
+
+<button type="submit">Upload Report</button>
+
+</form>
+
+</div>
+
+<div class="search-box">
+
+<input type="text" id="searchName" placeholder="Search patient">
+
+<button onclick="searchPatient()">Search</button>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>👤 Name</th>
+<th>🎂 Age</th>
+<th>🦠 Disease</th>
+<th>⚙ Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+<button class="back" onclick="window.location.href='dashboard.html'">
+
+⬅ Back to Dashboard
+
+</button>
+
+</div>
+
+<script>
+
+async function loadPatients(){
+
+const res = await fetch("/api/patient/all")
+
+const patients = await res.json()
+
+displayPatients(patients)
+
+}
+
+
+function displayPatients(patients){
+
+let output=""
+
+patients.forEach(p=>{
+
+output+=`
+
+<tr>
+
+<td>${p.name}</td>
+<td>${p.age}</td>
+<td>${p.disease}</td>
+
+<td>
+
+<button class="action-btn delete" onclick="deletePatient('${p._id}')">Delete</button>
+
+<button class="action-btn edit" onclick="editPatient('${p._id}','${p.name}','${p.age}','${p.disease}')">Edit</button>
+
+</td>
+
+</tr>
+
+`
+
+})
+
+document.getElementById("tableBody").innerHTML=output
+
+}
+
+
+async function deletePatient(id){
+
+await fetch("/api/patient/delete/"+id,{
+method:"DELETE"
+})
+
+alert("Patient deleted")
+
+loadPatients()
+
+}
+
+
+function editPatient(id,name,age,disease){
+
+const newName = prompt("Edit Name",name)
+const newAge = prompt("Edit Age",age)
+const newDisease = prompt("Edit Disease",disease)
+
+updatePatient(id,newName,newAge,newDisease)
+
+}
+
+
+async function updatePatient(id,name,age,disease){
+
+await fetch("/api/patient/update/"+id,{
+
+method:"PUT",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({name,age,disease})
+
+})
+
+alert("Patient updated")
+
+loadPatients()
+
+}
+
+
+async function searchPatient(){
+
+const name=document.getElementById("searchName").value
+
+const res=await fetch("/api/patient/search/"+name)
+
+const patients=await res.json()
+
+displayPatients(patients)
+
+}
+
+loadPatients()
+
+</script>
+
+</body>
+</html>

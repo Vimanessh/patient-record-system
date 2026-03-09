@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Upload Medical Report</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:linear-gradient(135deg,#74ebd5,#ACB6E5);
+padding:40px;
+}
+
+/* Container */
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Title */
+
+h2{
+text-align:center;
+animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{color:#2c3e50;}
+to{color:#3498db;}
+}
+
+/* Upload box */
+
+.upload-box{
+text-align:center;
+margin-bottom:30px;
+}
+
+input{
+padding:10px;
+margin:10px;
+}
+
+button{
+padding:10px 15px;
+background:#3498db;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#2980b9;
+}
+
+/* Delete button */
+
+.delete{
+background:#e74c3c;
+}
+
+.delete:hover{
+background:#c0392b;
+}
+
+/* Table */
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th{
+background:#3498db;
+color:white;
+padding:10px;
+}
+
+td{
+padding:10px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+background:#f2f2f2;
+}
+
+/* Back button */
+
+.back{
+background:#2ecc71;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🏥 Upload Patient Medical Reports 📄</h2>
+
+<div class="upload-box">
+
+<input type="text" id="patientName" placeholder="Patient Name">
+
+<input type="file" id="reportFile" name="report">
+
+<button onclick="uploadReport()">Upload Report</button>
+
+</div>
+
+<h3>Uploaded Reports</h3>
+
+<table>
+
+<thead>
+<tr>
+<th>Patient</th>
+<th>Report</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="reportTable"></tbody>
+
+</table>
+
+<button class="back" onclick="window.location.href='dashboard.html'">
+⬅ Back to Dashboard
+</button>
+
+</div>
+
+<script>
+
+async function uploadReport(){
+
+const patientName = document.getElementById("patientName").value
+const file = document.getElementById("reportFile").files[0]
+
+if(!patientName || !file){
+alert("Please enter patient name and choose a file")
+return
+}
+
+const formData = new FormData()
+
+formData.append("patientName",patientName)
+formData.append("report",file)
+
+await fetch("/api/upload",{
+method:"POST",
+body:formData
+})
+
+alert("Report Uploaded")
+
+document.getElementById("patientName").value=""
+document.getElementById("reportFile").value=""
+
+loadReports()
+
+}
+
+async function loadReports(){
+
+const res = await fetch("/api/upload/all")
+const docs = await res.json()
+
+let output=""
+
+docs.forEach(d=>{
+
+output+=`
+<tr>
+
+<td>${d.patientName}</td>
+
+<td>
+<a href="/uploads/${d.file}" target="_blank">
+View Report
+</a>
+</td>
+
+<td>
+<button class="delete" onclick="deleteReport('${d.id}')">
+Delete
+</button>
+</td>
+
+</tr>
+`
+
+})
+
+document.getElementById("reportTable").innerHTML=output
+
+}
+
+async function deleteReport(id){
+
+const confirmDelete = confirm("Delete this report?")
+
+if(!confirmDelete) return
+
+await fetch("/api/upload/delete/" + id,{
+method:"DELETE"
+})
+
+alert("Report Deleted")
+
+loadReports()
+
+}
+
+loadReports()
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hospital Patient Record System</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+background:linear-gradient(135deg,#0f2027,#2c5364);
+color:white;
+min-height:100vh;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(8px);
+}
+
+header h1{
+font-size:26px;
+color:#4dd0e1;
+}
+
+nav a{
+margin-left:25px;
+text-decoration:none;
+color:white;
+font-weight:500;
+}
+
+nav a:hover{
+color:#4dd0e1;
+}
+
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:80px 60px;
+}
+
+.hero-text{
+max-width:550px;
+}
+
+.hero-text h2{
+font-size:40px;
+margin-bottom:20px;
+}
+
+.hero-text p{
+font-size:18px;
+line-height:1.6;
+opacity:0.9;
+}
+
+.hero-text button{
+margin-top:30px;
+padding:14px 30px;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+background:#00c6ff;
+color:white;
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+.hero-text button:hover{
+transform:scale(1.05);
+}
+
+.hero img{
+width:420px;
+}
+
+.features{
+padding:60px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+padding:30px;
+border-radius:15px;
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+background:rgba(255,255,255,0.15);
+}
+
+.card img{
+width:70px;
+margin-bottom:15px;
+}
+
+.card h3{
+margin-bottom:10px;
+color:#4dd0e1;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:rgba(0,0,0,0.3);
+margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🏥 MediCare System</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="login.html">Login</a>
+<a href="dashboard.html">Dashboard</a>
+</nav>
+</header>
+
+<section class="hero">
+
+<div class="hero-text">
+<h2>Smart Hospital Patient Record Management</h2>
+<p>
+Manage patients, doctors and medical reports efficiently using our
+modern digital hospital management system.
+</p>
+
+<a href="login.html">
+<button>Get Started</button>
+</a>
+
+</div>
+
+<img src="https://cdn-icons-png.flaticon.com/512/4320/4320337.png" alt="medical" />
+
+</section>
+
+<section class="features">
+
+<div class="card">
+<img src="https://cdn-icons-png.flaticon.com/512/2966/2966487.png">
+<h3>Patient Management</h3>
+<p>Add and manage patient details easily inside the system.</p>
+</div>
+
+<div class="card">
+<img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png">
+<h3>Doctor Management</h3>
+<p>Store and manage doctors information efficiently.</p>
+</div>
+
+<div class="card">
+<img src="https://cdn-icons-png.flaticon.com/512/3022/3022827.png">
+<h3>Medical Records</h3>
+<p>Upload and maintain patient medical reports securely.</p>
+</div>
+
+<div class="card">
+<img src="https://cdn-icons-png.flaticon.com/512/2785/2785819.png">
+<h3>Digital Healthcare</h3>
+<p>Modern digital hospital workflow for better healthcare.</p>
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Hospital Patient Record Management System</p>
+</footer>
+
+</body>
+</html>
